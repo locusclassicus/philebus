@@ -158,6 +158,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#xxi-век" id="toc-xxi-век" class="nav-link" data-scroll-target="#xxi-век">XXI век</a></li>
   </ul></li>
   <li><a href="#переводы-на-русский" id="toc-переводы-на-русский" class="nav-link" data-scroll-target="#переводы-на-русский">Переводы на русский</a></li>
+  <li><a href="#таймлайн" id="toc-таймлайн" class="nav-link" data-scroll-target="#таймлайн">Таймлайн</a></li>
   </ul>
 </nav>
 </nav>
@@ -278,6 +279,61 @@ ul.task-list li input[type="checkbox"] {
 <p><img src="./images/gallery_5_russian.jpg" class="img-fluid"></p>
 <p>Тот же перевод вошел затем в первую часть третьего тома «Сочинений» Платона под общей редакцией А.Ф. Лосева и В.Ф. Асмуса (1971) <span class="citation" data-cites="losev1971_3">(Лосев and Асмус 1971)</span>. Позднее он был «заново сверен» И.И. Маханьковым и включен в четырехтомник под редакцией А.Ф. Лосева, В.Ф. Асмуса и А.А. Тахо-Годи (1994 г.) <span class="citation" data-cites="losev1994_3">(Лосев et al. 1994, 7–78, 525)</span>. В примечании к этому изданию первая публикация перевода ошибочно отнесена к 1924 г. <span class="citation" data-cites="losev1994_3">(Лосев et al. 1994, 524–25)</span>. Перевод сопровождают статья Лосева «Общая диалектика идеи как порождающей модели» и примечания Тахо-Годи <span class="citation" data-cites="losev1994_3">(Лосев et al. 1994, 516–29)</span>. В 2024 г. О.В. Алиева выполнила автоматическое сравнение версий перевода 1929 и 1994 гг.; результаты доступны по <a href="https://locusclassicus.github.io/samsonov_translation/">ссылке</a>. Это сравнение показало, что перевод «Филеба» в издании Лосева было бы правильнее называть не переводом Самсонова, а переводом Самсонова-Маханькова, потому что текст был решительно переработан — не только стилистически, но и по существу. Версия 1971 г. в сравнение не входила, поэтому часть правки может восходить к ней.</p>
 <p>Ок. 1917 г. частичный перевод диалога выполнил также И.Б. Румер. Рукопись этого перевода сохранилась в архиве Г.Г. Шпета, который планировал включить отрывок из «Филеба» в хрестоматию по истории психологии. Румер перевел ту часть, которая интересовала Шпета в связи с «психологией» Платона: это страницы 32c–40c, где даются определения чувства, памяти, воспоминания, желания и удовольствия. В 2024 г. этот перевод был впервые опубликован <span class="citation" data-cites="alieva2024b">(Алиева 2024c)</span>. Эта публикация позволяет дополнить картину рецепции платоновских текстов в интеллектуальной культуре России первой трети XX в. В частности, мы видим, что оба переводчика, близкие к кругу Г.Г. Шпета, интересовались психологической проблематикой, и в целом «Филеб» читался скорее как диалог о психологии, чем о диалектике или метафизике.</p>
+</section>
+<section id="таймлайн" class="level2">
+<h2 class="anchored" data-anchor-id="таймлайн">Таймлайн</h2>
+<figure class="tl figure">
+  <div class="tl-scroll" tabindex="0">
+    <img src="images/philebus_timeline.jpg" alt="Хронология изданий и переводов «Филеба», 1484 — 2020-е, с титульными листами" class="figure-img">
+  </div>
+  <button class="tl-btn" type="button" aria-label="Открыть на весь экран" title="На весь экран">⤢</button>
+  <figcaption>Нажмите на ленту, чтобы открыть её на весь экран. Листать — колесом мыши, стрелками или жестом; выйти — Esc.</figcaption>
+</figure>
+<style>
+.tl{position:relative;margin:1.5rem 0;}
+.tl-scroll{overflow-x:auto;overflow-y:hidden;border:1px solid #e4ded2;background:#fdfcfa;cursor:zoom-in;}
+.tl-scroll img{display:block;height:480px;width:auto;max-width:none !important;}
+.tl-btn{position:absolute;top:.5rem;right:.5rem;z-index:2;border:1px solid #e4ded2;background:rgba(253,252,250,.92);
+  color:#33322f;border-radius:4px;padding:0 .5rem;font-size:1.15rem;line-height:1.7;cursor:pointer;}
+.tl figcaption{font-size:.85em;color:#7a746a;margin-top:.4rem;}
+.tl.is-full{position:fixed;inset:0;margin:0;z-index:2000;background:#fdfcfa;}
+.tl.is-full .tl-scroll{height:100%;border:0;cursor:auto;}
+.tl.is-full .tl-scroll img{height:100%;}
+.tl.is-full figcaption{display:none;}
+body.tl-lock{overflow:hidden;}
+</style>
+<script>
+document.querySelectorAll('.tl').forEach(function(tl){
+  var sc = tl.querySelector('.tl-scroll'), img = sc.querySelector('img'), btn = tl.querySelector('.tl-btn');
+  var pend = null, timer = null;
+  // при смене масштаба остаёмся на том же месте ленты
+  function remember(){ pend = (sc.scrollLeft + sc.clientWidth/2) / sc.scrollWidth;
+    clearTimeout(timer); timer = setTimeout(function(){ pend = null; }, 800); }
+  new ResizeObserver(function(){ if (pend !== null) sc.scrollLeft = pend*sc.scrollWidth - sc.clientWidth/2; }).observe(img);
+  function isFull(){ return tl.classList.contains('is-full'); }
+  function open(){
+    if (isFull()) return; remember();
+    tl.classList.add('is-full'); document.body.classList.add('tl-lock');
+    btn.textContent = '✕'; btn.title = 'Закрыть'; btn.setAttribute('aria-label','Закрыть');
+    if (tl.requestFullscreen) tl.requestFullscreen().catch(function(){});
+    sc.focus();
+  }
+  function close(){
+    if (!isFull()) return; remember();
+    tl.classList.remove('is-full'); document.body.classList.remove('tl-lock');
+    btn.textContent = '⤢'; btn.title = 'На весь экран'; btn.setAttribute('aria-label','Открыть на весь экран');
+    if (document.fullscreenElement === tl) document.exitFullscreen().catch(function(){});
+  }
+  sc.addEventListener('click', function(){ if (!isFull()) open(); });
+  btn.addEventListener('click', function(e){ e.stopPropagation(); isFull() ? close() : open(); });
+  document.addEventListener('fullscreenchange', function(){ if (!document.fullscreenElement) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  // на весь экран колесо мыши листает ленту вбок
+  sc.addEventListener('wheel', function(e){
+    if (isFull() && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { sc.scrollLeft += e.deltaY; e.preventDefault(); }
+  }, {passive:false});
+});
+</script>
 
 
 </section>
