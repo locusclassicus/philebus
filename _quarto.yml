@@ -42,7 +42,7 @@ format:
     toc: true
     toc-location: left
     toc-depth: 4
-    toc-title: Страницы
+    toc-title: Оглавление
     page-layout: full
     grid:
       sidebar-width: 220px
