@@ -142,6 +142,7 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#видео" id="toc-видео" class="nav-link active" data-scroll-target="#видео">Видео</a></li>
+  <li><a href="#таймлайн-изданий-и-переводов" id="toc-таймлайн-изданий-и-переводов" class="nav-link" data-scroll-target="#таймлайн-изданий-и-переводов">Таймлайн изданий и переводов</a></li>
   </ul>
 </nav>
 </nav>
@@ -155,11 +156,66 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<section id="видео" class="level3">
-<h3 class="anchored" data-anchor-id="видео">Видео</h3>
+<section id="видео" class="level2">
+<h2 class="anchored" data-anchor-id="видео">Видео</h2>
 <ul>
 <li><a href="https://vkvideo.ru/playlist/-211800158_2">Видеозаписи</a> регулярного семинара по медленному чтению диалога “Филеб” в оригинале (2019-2022). Руководитель семинара: О.В. Алиева.</li>
 </ul>
+</section>
+<section id="таймлайн-изданий-и-переводов" class="level2">
+<h2 class="anchored" data-anchor-id="таймлайн-изданий-и-переводов">Таймлайн изданий и переводов</h2>
+<figure class="tl figure">
+  <div class="tl-scroll" tabindex="0">
+    <img src="images/philebus_timeline.jpg" alt="Хронология изданий и переводов «Филеба», 1484 — 2020-е, с титульными листами" class="figure-img">
+  </div>
+  <button class="tl-btn" type="button" aria-label="Открыть на весь экран" title="На весь экран">⤢</button>
+  <figcaption>Нажмите на ленту, чтобы открыть её на весь экран. Листать — колесом мыши, стрелками или жестом; выйти — Esc.</figcaption>
+</figure>
+<style>
+.tl{position:relative;margin:1.5rem 0;}
+.tl-scroll{overflow-x:auto;overflow-y:hidden;border:1px solid #e4ded2;background:#fdfcfa;cursor:zoom-in;}
+.tl-scroll img{display:block;height:480px;width:auto;max-width:none !important;}
+.tl-btn{position:absolute;top:.5rem;right:.5rem;z-index:2;border:1px solid #e4ded2;background:rgba(253,252,250,.92);
+  color:#33322f;border-radius:4px;padding:0 .5rem;font-size:1.15rem;line-height:1.7;cursor:pointer;}
+.tl figcaption{font-size:.85em;color:#7a746a;margin-top:.4rem;}
+.tl.is-full{position:fixed;inset:0;margin:0;z-index:2000;background:#fdfcfa;}
+.tl.is-full .tl-scroll{height:100%;border:0;cursor:auto;}
+.tl.is-full .tl-scroll img{height:100%;}
+.tl.is-full figcaption{display:none;}
+body.tl-lock{overflow:hidden;}
+</style>
+<script>
+document.querySelectorAll('.tl').forEach(function(tl){
+  var sc = tl.querySelector('.tl-scroll'), img = sc.querySelector('img'), btn = tl.querySelector('.tl-btn');
+  var pend = null, timer = null;
+  // при смене масштаба остаёмся на том же месте ленты
+  function remember(){ pend = (sc.scrollLeft + sc.clientWidth/2) / sc.scrollWidth;
+    clearTimeout(timer); timer = setTimeout(function(){ pend = null; }, 800); }
+  new ResizeObserver(function(){ if (pend !== null) sc.scrollLeft = pend*sc.scrollWidth - sc.clientWidth/2; }).observe(img);
+  function isFull(){ return tl.classList.contains('is-full'); }
+  function open(){
+    if (isFull()) return; remember();
+    tl.classList.add('is-full'); document.body.classList.add('tl-lock');
+    btn.textContent = '✕'; btn.title = 'Закрыть'; btn.setAttribute('aria-label','Закрыть');
+    if (tl.requestFullscreen) tl.requestFullscreen().catch(function(){});
+    sc.focus();
+  }
+  function close(){
+    if (!isFull()) return; remember();
+    tl.classList.remove('is-full'); document.body.classList.remove('tl-lock');
+    btn.textContent = '⤢'; btn.title = 'На весь экран'; btn.setAttribute('aria-label','Открыть на весь экран');
+    if (document.fullscreenElement === tl) document.exitFullscreen().catch(function(){});
+  }
+  sc.addEventListener('click', function(){ if (!isFull()) open(); });
+  btn.addEventListener('click', function(e){ e.stopPropagation(); isFull() ? close() : open(); });
+  document.addEventListener('fullscreenchange', function(){ if (!document.fullscreenElement) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  // на весь экран колесо мыши листает ленту вбок
+  sc.addEventListener('wheel', function(e){
+    if (isFull() && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { sc.scrollLeft += e.deltaY; e.preventDefault(); }
+  }, {passive:false});
+});
+</script>
 
 
 </section>
