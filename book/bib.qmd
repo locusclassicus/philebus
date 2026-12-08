@@ -2,9 +2,105 @@
 title: "Библиография"
 nocite: |
   @*
+bib-sources:
+  # Греческий текст «Филеба» и других диалогов: издания
+  - aldina1513_1
+  - basel1534
+  - stephanus1578
+  - bipontina1781
+  - bekker1816
+  - bekker1817
+  - bekker1823
+  - bekker1826
+  - stallbaum1820
+  - baiter1839
+  - stallbaum1842
+  - badham1855
+  - wagner1857
+  - poste1860
+  - badham1878
+  - hermann1886
+  - wohlrab1889
+  - bury1897
+  - burnet1901
+  - fowler1925
+  - dies1941
+  - delcomminette2022
+  - adam1902
+  # Переводы «Филеба»: латинские, итальянские, французские
+  - ficino1484
+  - cornarius1561
+  - bembo1601_2
+  - bonghi1847
+  - bonghi1895
+  - zadro1957
+  - zadro1966
+  - cambiano1981
+  - mazzarelli1991
+  - migliori1995
+  - grou1770_2
+  - cousin1824_2
+  - robin1950
+  - chambry1969
+  - pradeau2002
+  # Переводы «Филеба»: немецкие
+  - kleuker1778_1
+  - huelsemann1807
+  - schleiermacher1809
+  - schleiermacher1826
+  - mueller1854
+  - georgii1869
+  - kiefer1910
+  - apelt1922
+  - vering1933
+  - rufener1969
+  - frede1997
+  # Переводы «Филеба»: английские
+  - sydenham1779
+  - taylor1804_4
+  - burges1851_4
+  - paley1873
+  - jowett1892_4
+  - carlill1906
+  - hackforth1945
+  - taylor1956
+  - gosling1975
+  - waterfield1982
+  - benardete1993
+  - frede1993
+  - cooper1997
+  - wood2019
+  # Переводы «Филеба»: испанские, португальские, новогреческий, румынский
+  - azcarate1871_3
+  - duran1992
+  - boeri2010
+  - muniz2012
+  - zambas1911
+  - cornea2026
+  # Переводы «Филеба»: русские
+  - sidorovsky1780
+  - karpov1879
+  - samsonov1929
+  - losev1971_3
+  - losev1994_3
+  - alieva2024b
+  # Другие античные и ренессансные тексты, папирусы
+  - carlini1999
+  - lasserre1966
+  - taran1975
+  - taran1981
+  - cypin1997
+  - cypin2017_plutarch
+  - cypin2019
+  - ficino2000
 ---
 
+## Источники и переводы {#sources}
+
+::: {#refs-sources}
+:::
+
+## Исследования {#studies}
 
 ::: {#refs}
-
 :::

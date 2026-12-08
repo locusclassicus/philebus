@@ -55,3 +55,4 @@ citeproc: false
 filters:
   - quarto
   - philebus-bibliography.lua
+  - philebus-bib-sections.lua
