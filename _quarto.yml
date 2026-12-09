@@ -10,12 +10,12 @@ website:
     background: light
     search: true
     left:
+      - href: book/intro.qmd
+        text: Введение
       - href: book/index.qmd
         text: Текст
       - href: book/translation.qmd
         text: Перевод
-      - href: book/intro.qmd
-        text: Введение
       - href: book/comments.qmd
         text: Комментарии
       - href: book/resources.qmd
