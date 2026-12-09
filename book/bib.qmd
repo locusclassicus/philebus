@@ -29,6 +29,8 @@ bib-sources:
   - dies1941
   - delcomminette2022
   - adam1902
+  - gauthier_jolif1970_ne_2_2
+  - schutrumpf2008_pleasure
   # Переводы «Филеба»: латинские, итальянские, французские
   - ficino1484
   - cornarius1561
