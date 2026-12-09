@@ -6,6 +6,8 @@ bib-sources:
   # Греческий текст «Филеба» и других диалогов: издания
   - aldina1513_1
   - basel1534
+  - beck1816
+  - fisher1776
   - stephanus1578
   - bipontina1781
   - bekker1816
